@@ -115,7 +115,7 @@ class Task(Base, owned.OwnedMixin):
     __tablename__ = "tasks"
 
     id = Column(Integer, primary_key=True)
-    category_id = Column(Integer, ForeignKey("categories.id"), nullable=False)
+    category_id = Column(Integer, ForeignKey("categories.id"), nullable=False, index=True)
     job_id = Column(Integer, ForeignKey("jobs.id"), nullable=True)  # LEGACY: jobs now live in the resume app; kept only so old data is not lost. Use link_url.
     # A plain web link for the task (for an apply task, the job posting). Set from the old linked job when jobs moved to the resume app (2026-11-20).
     link_url = Column(String, nullable=True)
@@ -126,7 +126,7 @@ class Task(Base, owned.OwnedMixin):
     # Kept as two distinct columns for a future "due date" feature. For now
     # both are set together whenever a task is placed on the calendar.
     due_date = Column(DateTime, nullable=True)
-    scheduled_date = Column(DateTime, nullable=True)
+    scheduled_date = Column(DateTime, nullable=True, index=True)
 
     estimate_minutes = Column(Integer, nullable=True)
     actual_minutes = Column(Integer, nullable=True)
@@ -144,7 +144,7 @@ class Task(Base, owned.OwnedMixin):
     # otherwise a normal task - done/edits/drags on it never touch siblings.
     repeat_daily = Column(Boolean, nullable=False, default=False)
     repeat_until = Column(DateTime, nullable=True)
-    series_id = Column(Integer, ForeignKey("tasks.id"), nullable=True)
+    series_id = Column(Integer, ForeignKey("tasks.id"), nullable=True, index=True)
 
     # Only meaningful on an origin (repeat_daily=True): comma-separated
     # "YYYY-MM-DD" dates the user has explicitly deleted an occurrence for.
