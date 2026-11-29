@@ -23,17 +23,19 @@
 
     <div id="page-message" class="page-message hidden"></div>
 
-    <h2 class="admin-section-heading">Add someone</h2>
-    <p class="note">Lets them into Time: they can create an account (a passkey is quickest) and are emailed how. Only administrators can invite. Everyone's tasks, jobs and reminders are completely private to them, and you can't see anyone else's. Adding someone you removed restores them.</p>
-    <div id="add-user"></div>
+    <h2 class="admin-section-heading">Add and remove people</h2>
+    <p class="note">Letting someone in, removing them and bringing them back, and choosing which apps each person can use, are all done on the dashboard's Users page, for every app at once. This page lists who has an account in Time, and is where a removed person's data can be deleted for good. Everyone's tasks, jobs and reminders are completely private to them, and you can't see anyone else's.</p>
+    {% if dashboard_users_url %}
+    <p><a class="secondary-btn" href="{{ dashboard_users_url }}" data-btn-icon="users">Open the dashboard's Users page</a></p>
+    {% endif %}
 
     <h2 class="admin-section-heading">People with access</h2>
-    <p class="note">Removing someone only stops them using Time. What they own stays private and untouched until you delete it, and restoring them puts everything back.</p>
+    <p class="note">Removing someone (on the dashboard) only stops them using Time. What they own stays private and untouched until you delete it here, and restoring them puts everything back.</p>
     <div id="active-users" class="request-list"></div>
 
     <section id="removed-section" class="hidden">
       <h2 class="admin-section-heading">Removed</h2>
-      <p class="note">These people can't sign in to Time. Deleting their data erases every task, job and category they own and can't be undone; their email stays here, removed.</p>
+      <p class="note">These people were removed on the dashboard and can't sign in to Time; restore one there to bring them back. Deleting their data erases every task, job and category they own and can't be undone; their email stays here, removed.</p>
       <div id="removed-users" class="request-list"></div>
     </section>
   </div>
