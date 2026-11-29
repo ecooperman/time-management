@@ -4,3 +4,4 @@ __pycache__/
 tasks.db
 tasks.db.bak
 .DS_Store
+.idea/
