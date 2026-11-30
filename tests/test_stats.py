@@ -23,6 +23,7 @@ def test_the_stats_count_each_persons_tasks_without_showing_any_of_them(client_a
     accounts = {a["email"]: a for a in body.json()["accounts"]}
     assert accounts["bob@example.com"]["counts"]["tasks"] == 2 and accounts["bob@example.com"]["counts"]["tasks done"] == 1
     assert accounts["dev@localhost.test"]["counts"]["tasks"] == 0
+    assert "categories" not in accounts["bob@example.com"]["counts"]  # every account is made with default categories: not use, so not counted
     assert "SECRET TASK" not in body.text and "SECRET NOTE" not in body.text
 
 
