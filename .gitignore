@@ -5,3 +5,7 @@ tasks.db
 tasks.db.bak
 .DS_Store
 .idea/
+
+# SQLite write-ahead log and shared-memory files, next to the database while the app runs
+*.db-wal
+*.db-shm
